@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= car.brand %> <%= car.model %> — LuxeDrive</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="page">
+  <div class="container">
+    <div class="page-header">
+      <a href="/cars" class="back-link">← Zpět na seznam</a>
+    </div>
+
+    <%
+      const hasImage = car.image && car.image !== '';
+      const hasModel = car.model3d && car.model3d !== '';
+    %>
+
+    <% if (!hasImage && !hasModel) { %>
+      <!-- Žádné médium — detail uprostřed -->
+      <div class="detail-layout-single">
+        <div class="detail-info">
+          <div>
+            <div class="detail-badge">Osobní automobil</div>
+            <h1 class="detail-title"><%= car.brand %> <%= car.model %></h1>
+            <div class="detail-year">Model <%= car.year %></div>
+          </div>
+          <div class="price-card">
+            <small>Cena od</small>
+            <div class="price-big"><%= car.pricePerDay %> Kč</div>
+            <div class="price-unit">za den</div>
+          </div>
+          <div>
+            <p class="detail-description"><%= car.description %></p>
+          </div>
+          <% if (user && user.role === 'admin') { %>
+            <div class="detail-admin-actions">
+              <a href="/cars/<%= car._id %>/edit" class="btn btn-outline">Upravit</a>
+              <form action="/cars/<%= car._id %>?_method=DELETE" method="POST" style="margin:0">
+                <button class="btn btn-danger">Smazat</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+    <% } else if (hasImage && !hasModel) { %>
+      <!-- Jen obrázek — obrázek vlevo, detail vpravo -->
+      <div class="detail-layout">
+        <div>
+          <div class="detail-img-wrap">
+            <img class="detail-img" src="/uploads/<%= car.image %>" alt="<%= car.brand %> <%= car.model %>">
+          </div>
+        </div>
+        <div class="detail-info">
+          <div>
+            <div class="detail-badge">Osobní automobil</div>
+            <h1 class="detail-title"><%= car.brand %> <%= car.model %></h1>
+            <div class="detail-year">Model <%= car.year %></div>
+          </div>
+          <div class="price-card">
+            <small>Cena od</small>
+            <div class="price-big"><%= car.pricePerDay %> Kč</div>
+            <div class="price-unit">za den</div>
+          </div>
+          <div>
+            <p class="detail-description"><%= car.description %></p>
+          </div>
+          <% if (user && user.role === 'admin') { %>
+            <div class="detail-admin-actions">
+              <a href="/cars/<%= car._id %>/edit" class="btn btn-outline">Upravit</a>
+              <form action="/cars/<%= car._id %>?_method=DELETE" method="POST" style="margin:0">
+                <button class="btn btn-danger">Smazat</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+    <% } else if (!hasImage && hasModel) { %>
+      <!-- Jen 3D model — detail vlevo, 3D model vpravo -->
+      <div class="detail-layout">
+        <div class="detail-info">
+          <div>
+            <div class="detail-badge">Osobní automobil</div>
+            <h1 class="detail-title"><%= car.brand %> <%= car.model %></h1>
+            <div class="detail-year">Model <%= car.year %></div>
+          </div>
+          <div class="price-card">
+            <small>Cena od</small>
+            <div class="price-big"><%= car.pricePerDay %> Kč</div>
+            <div class="price-unit">za den</div>
+          </div>
+          <div>
+            <p class="detail-description"><%= car.description %></p>
+          </div>
+          <% if (user && user.role === 'admin') { %>
+            <div class="detail-admin-actions">
+              <a href="/cars/<%= car._id %>/edit" class="btn btn-outline">Upravit</a>
+              <form action="/cars/<%= car._id %>?_method=DELETE" method="POST" style="margin:0">
+                <button class="btn btn-danger">Smazat</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+        <div>
+          <div class="detail-img-wrap" style="position:relative;overflow:hidden;">
+            <canvas id="viewer3d" style="width:100%;height:520px;display:block;border-radius:var(--radius);"></canvas>
+            <div style="position:absolute;top:12px;left:12px;background:rgba(59,123,255,0.2);border:1px solid rgba(59,123,255,0.4);color:var(--accent);font-size:0.75rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:999px;">
+              Interaktivní 3D pohled
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <% } else { %>
+      <!-- Obrázek i 3D model — 3D model nahoře, pod ním obrázek vlevo + detail vpravo -->
+      <div style="margin-bottom:2rem;">
+        <div class="detail-img-wrap" style="position:relative;overflow:hidden;">
+          <canvas id="viewer3d" style="width:100%;height:520px;display:block;border-radius:var(--radius);"></canvas>
+          <div style="position:absolute;top:12px;left:12px;background:rgba(59,123,255,0.2);border:1px solid rgba(59,123,255,0.4);color:var(--accent);font-size:0.75rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:999px;">
+            Interaktivní 3D pohled
+          </div>
+        </div>
+      </div>
+      <div class="detail-layout">
+        <div>
+          <div class="detail-img-wrap">
+            <img class="detail-img" src="/uploads/<%= car.image %>" alt="<%= car.brand %> <%= car.model %>">
+          </div>
+        </div>
+        <div class="detail-info">
+          <div>
+            <div class="detail-badge">Osobní automobil</div>
+            <h1 class="detail-title"><%= car.brand %> <%= car.model %></h1>
+            <div class="detail-year">Model <%= car.year %></div>
+          </div>
+          <div class="price-card">
+            <small>Cena od</small>
+            <div class="price-big"><%= car.pricePerDay %> Kč</div>
+            <div class="price-unit">za den</div>
+          </div>
+          <div>
+            <p class="detail-description"><%= car.description %></p>
+          </div>
+          <% if (user && user.role === 'admin') { %>
+            <div class="detail-admin-actions">
+              <a href="/cars/<%= car._id %>/edit" class="btn btn-outline">Upravit</a>
+              <form action="/cars/<%= car._id %>?_method=DELETE" method="POST" style="margin:0">
+                <button class="btn btn-danger">Smazat</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- REZERVAČNÍ FORMULÁŘ — jen pro nepřihlášené a běžné usery -->
+    <% if (!user || user.role !== 'admin') { %>
+      <div style="margin: 2rem 0 4rem;">
+        <button onclick="document.getElementById('modal').style.display='flex'" class="btn btn-primary"
+          style="width:100%;max-width:700px;display:block;margin:0 auto;padding:0.9rem;text-align:center;">
+          Rezervovat auto
+        </button>
+      </div>
+
+      <div id="modal"
+        style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;width:100%;max-width:520px;position:relative;">
+          <button onclick="document.getElementById('modal').style.display='none'"
+            style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;">✕</button>
+          <h2 style="font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.25rem;">Rezervovat auto</h2>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;"><%= car.brand %> <%= car.model %></p>
+          <form action="/reservations/<%= car._id %>" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Vaše jméno</label>
+                <input type="text" name="applicantName" placeholder="Jan Novák" required>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="jan@email.cz" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Od</label>
+                <input type="date" name="dateFrom" required>
+              </div>
+              <div class="form-group">
+                <label>Do</label>
+                <input type="date" name="dateTo" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Poznámka (nepovinné)</label>
+              <textarea name="message" placeholder="Speciální požadavky..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"
+              style="width:100%;justify-content:center;padding:0.85rem;">Odeslat rezervaci</button>
+          </form>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+</div>
+
+<% if (hasModel) { %>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/scripts/three/build/three.module.js",
+    "three/addons/": "/scripts/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  const canvas = document.getElementById('viewer3d');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
+  camera.position.set(3, 2, 4);
+
+  const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+  scene.add(ambient);
+  const dir = new THREE.DirectionalLight(0xffffff, 2);
+  dir.position.set(5, 10, 7);
+  scene.add(dir);
+  const fill = new THREE.DirectionalLight(0x8899ff, 0.5);
+  fill.position.set(-5, 2, -5);
+  scene.add(fill);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.minDistance = 1.5;
+  controls.maxDistance = 10;
+
+  const loader = new GLTFLoader();
+  loader.load('/uploads/<%= car.model3d %>', (gltf) => {
+    const model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.sub(center);
+    const size = box.getSize(new THREE.Vector3()).length();
+
+    camera.position.set(size, size * 0.6, size * 1.2);
+    controls.minDistance = size * 0.4;
+    controls.maxDistance = size * 5;
+    controls.update();
+
+    scene.add(model);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+    camera.aspect = canvas.offsetWidth / canvas.offsetHeight;
+    camera.updateProjectionMatrix();
+  });
+</script>
+<% } %>
+
+</body>
+</html>

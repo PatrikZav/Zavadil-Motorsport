@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervace — Zavadil Motorsport</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body>
+
+  <%- include('../partials/navbar') %>
+
+    <div class="page">
+      <div class="container">
+        <div class="page-header">
+          <a href="/cars" class="back-link">← Zpět</a>
+          <h1>Rezervace</h1>
+          <p>Správa všech rezervací vozidel</p>
+        </div>
+
+        <% if (reservations.length===0) { %>
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>Zatím zde nejsou žádné rezervace.</p>
+          </div>
+          <% } else { %>
+            <div class="reservations-list">
+              <% reservations.forEach(reservation=> { %>
+                <div class="reservation-card">
+                  <div class="reservation-card-left">
+                    <h3>
+                      <%= reservation.car.brand %>
+                        <%= reservation.car.model %>
+                    </h3>
+                    <div class="res-customer">Zákazník: <%= reservation.applicantName %> — <%= reservation.email %>
+                    </div>
+                    <div class="res-dates">
+                      📅 <%= reservation.dateFrom %> → <%= reservation.dateTo %>
+                          <% if (reservation.message) { %>
+                            &nbsp;·&nbsp; 💬 <%= reservation.message %>
+                              <% } %>
+                    </div>
+                  </div>
+                  <div class="reservation-card-right">
+                    <span class="status-badge status-<%= reservation.status %>">
+                      <% if (reservation.status==='pending' ) { %>Čeká<% } %>
+                          <% if (reservation.status==='approved' ) { %>Schváleno<% } %>
+                              <% if (reservation.status==='rejected' ) { %>Zamítnuto<% } %>
+                    </span>
+                    <% if (user && user.role==='admin' && reservation.status==='pending' ) { %>
+                      <form action="/reservations/<%= reservation._id %>/approve" method="POST" style="margin:0">
+                        <button class="btn btn-success">✓ Schválit</button>
+                      </form>
+                      <form action="/reservations/<%= reservation._id %>/reject" method="POST" style="margin:0">
+                        <button class="btn btn-danger">✕ Zamítnout</button>
+                      </form>
+                      <% } %>
+                  </div>
+                </div>
+                <% }) %>
+            </div>
+            <% } %>
+      </div>
+    </div>
+
+</body>
+
+</html>

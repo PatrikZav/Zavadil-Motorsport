@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Správa uživatelů — Zavadil Motorsport</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body>
+
+  <%- include('../partials/navbar') %>
+
+    <div class="page">
+      <div class="container">
+        <div class="page-header">
+          <a href="/cars" class="back-link">← Zpět</a>
+          <div
+            style="display:inline-block;background:rgba(224,123,42,0.15);border:1px solid rgba(224,123,42,0.3);color:var(--accent2);font-size:0.78rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:999px;margin-bottom:0.75rem;">
+            Admin Panel</div>
+          <h1>Správa uživatelů</h1>
+          <p>Správa uživatelů a jejich oprávnění</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Celkem uživatelů</div>
+              <div class="stat-value">
+                <%= users.length %>
+              </div>
+            </div>
+            <div class="stat-icon" style="color:var(--accent)"></div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Admini</div>
+              <div class="stat-value">
+                <%= users.filter(u=> u.role === 'admin').length %>
+              </div>
+            </div>
+            <div class="stat-icon" style="color:var(--accent2)"></div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Běžní uživatelé</div>
+              <div class="stat-value">
+                <%= users.filter(u=> u.role === 'user').length %>
+              </div>
+            </div>
+            <div class="stat-icon" style="color:var(--green)"></div>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="users-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Uživatel</th>
+                <th>Role</th>
+                <th>Akce</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% users.forEach(oneUser=> { %>
+                <tr>
+                  <td>
+                    <span class="user-avatar">
+                      <%= oneUser.username.charAt(0).toUpperCase() %>
+                    </span>
+                    <%= oneUser.username %>
+                  </td>
+                  <td>
+                    <span class="status-badge <%= oneUser.role === 'admin' ? 'status-pending' : 'status-approved' %>">
+                      <%= oneUser.role==='admin' ? 'Admin' : 'User' %>
+                    </span>
+                  </td>
+                  <td>
+                    <form action="/admin/users/<%= oneUser._id %>/role" method="POST"
+                      style="display:flex;align-items:center;gap:0.5rem;margin:0;">
+                      <select name="role" class="role-select">
+                        <option value="user" <%=oneUser.role==='user' ? 'selected' : '' %>>User</option>
+                        <option value="admin" <%=oneUser.role==='admin' ? 'selected' : '' %>>Admin</option>
+                      </select>
+                      <button type="submit" class="btn btn-outline"
+                        style="padding:0.35rem 0.8rem;font-size:0.8rem;">Uložit</button>
+                    </form>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+</body>
+
+</html>

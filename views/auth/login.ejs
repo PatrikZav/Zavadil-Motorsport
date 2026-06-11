@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Přihlášení — Zavadil Motorsport</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <a href="/cars" class="auth-back">← Zpět na hlavní stránku</a>
+    <h1>Přihlášení</h1>
+    <% if (typeof error !== 'undefined') { %>
+      <div style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:0.75rem 1rem;border-radius:8px;font-size:0.875rem;margin-bottom:1.25rem;">
+        <%= error %>
+      </div>
+    <% } %>
+    <p class="auth-sub">Vítejte zpět</p>
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label>Uživatelské jméno</label>
+        <input type="text" name="username" placeholder="Zadejte jméno" required>
+      </div>
+      <div class="form-group">
+        <label>Heslo</label>
+        <input type="password" name="password" placeholder="Zadejte heslo" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.8rem;margin-top:0.5rem;">Přihlásit se</button>
+    </form>
+
+    <div class="auth-footer">
+      Nemáš účet? <a href="/register">Zaregistruj se</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

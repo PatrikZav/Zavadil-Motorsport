@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrace — Zavadil Motorsport</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <a href="/cars" class="auth-back">← Zpět na hlavní stránku</a>
+    <h1>Registrace</h1>
+    <p class="auth-sub">Vytvořte si účet zdarma</p>
+
+    <form action="/register" method="POST">
+      <div class="form-group">
+        <label>Uživatelské jméno</label>
+        <input type="text" name="username" placeholder="Zadejte jméno" required>
+      </div>
+      <div class="form-group">
+        <label>Heslo</label>
+        <input type="password" name="password" placeholder="Zadejte heslo" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.8rem;margin-top:0.5rem;">Registrovat se</button>
+    </form>
+
+    <div class="auth-footer">
+      Už máš účet? <a href="/login">Přihlas se</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

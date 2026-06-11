@@ -1,0 +1,24 @@
+<nav>
+  <a href="/cars" class="nav-logo"><span>Zavadil</span>Motorsport</a>
+
+  <div class="nav-links">
+    <a href="/cars">Domů</a>
+    <% if (user && user.role==='admin' ) { %>
+      <a href="/cars/create">Přidat auto</a>
+      <a href="/reservations">Rezervace</a>
+      <a href="/admin/users">Uživatelé</a>
+      <% } %>
+  </div>
+
+  <div class="nav-auth">
+    <% if (user) { %>
+      <span class="nav-user">👤 <%= user.username %></span>
+      <form action="/logout" method="POST" style="margin:0">
+        <button class="btn btn-ghost">Odhlásit se</button>
+      </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-ghost">Přihlásit se</a>
+        <a href="/register" class="btn btn-primary">Registrovat</a>
+        <% } %>
+  </div>
+</nav>

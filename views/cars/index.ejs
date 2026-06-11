@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zavadil Motorsport — Půjčovna aut</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">Prémiová půjčovna vozidel</div>
+    <h1>Řiď své<br><span class="accent">vysněné auto</span></h1>
+    <p>Zažijte vzrušení z luxusu a výkonu s naší exkluzivní kolekcí prémiových vozidel.</p>
+    <div class="hero-actions">
+      <a href="#auta" class="btn btn-primary">Prohlédnout auta →</a>
+    </div>
+  </div>
+  <div class="hero-scroll"></div>
+</section>
+
+<!-- CARS -->
+<section class="section" id="auta">
+  <div class="container">
+    <div class="section-header">
+      <h2>Naše kolekce</h2>
+      <p>Vyberte si z naší nabídky prémiových vozidel</p>
+    </div>
+
+    <% if (cars.length === 0) { %>
+      <div class="empty-state">
+        <p>Zatím zde nejsou žádná auta.</p>
+      </div>
+    <% } else { %>
+      <div class="cars-grid">
+        <% cars.forEach(car => { %>
+          <a href="/cars/<%= car._id %>" class="car-card">
+            <div class="car-card-img-wrap">
+              <% if (car.image) { %>
+                <img class="car-card-img" src="/uploads/<%= car.image %>" alt="<%= car.brand %> <%= car.model %>">
+              <% } else { %>
+                <div class="car-card-img-placeholder"></div>
+              <% } %>
+              <% if (car.model3d && car.model3d !== '') { %>
+                <span class="car-card-3d">3D</span>
+              <% } %>
+              <span class="car-card-year"><%= car.year %></span>
+            </div>
+            <div class="car-card-body">
+              <div class="car-card-title"><%= car.brand %> <%= car.model %></div>
+              <div class="car-card-sub">Osobní automobil</div>
+              <div class="car-card-footer">
+                <div class="car-card-price">
+                  <small>Cena za den</small>
+                  <strong><%= car.pricePerDay %> Kč</strong>
+                </div>
+                <span class="btn btn-primary" style="font-size:0.8rem;padding:0.4rem 1rem;">Zobrazit →</span>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+</body>
+</html>

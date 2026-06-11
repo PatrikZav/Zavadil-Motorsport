@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Přidat auto — Zavadil Motorsport</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+<body>
+
+  <%- include('../partials/navbar') %>
+
+    <div class="page">
+      <div class="container">
+        <div class="page-header">
+          <a href="/cars" class="back-link">← Zpět</a>
+          <h1>Přidat nové auto</h1>
+          <p>Přidejte vozidlo do nabídky půjčovny</p>
+        </div>
+
+        <div class="form-card">
+          <form action="/cars" method="POST" enctype="multipart/form-data">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Značka</label>
+                <input type="text" name="brand" placeholder="např. Škoda" required>
+              </div>
+              <div class="form-group">
+                <label>Model</label>
+                <input type="text" name="model" placeholder="např. Octavia" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Rok výroby</label>
+                <input type="number" name="year" placeholder="2024" required>
+              </div>
+              <div class="form-group">
+                <label>Cena za den (Kč)</label>
+                <input type="number" name="pricePerDay" placeholder="1500" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Popis</label>
+              <textarea name="description" placeholder="Popis vozidla..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Fotografie</label>
+              <input type="file" name="image" accept="image/*">
+            </div>
+            <div class="form-group">
+              <label>3D Model (GLB/GLTF soubor)</label>
+              <input type="file" name="model3d" accept=".glb,.gltf">
+            </div>
+            <div class="form-actions">
+              <a href="/cars" class="btn btn-ghost">Zrušit</a>
+              <button type="submit" class="btn btn-primary">Přidat auto</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+</body>
+
+</html>
